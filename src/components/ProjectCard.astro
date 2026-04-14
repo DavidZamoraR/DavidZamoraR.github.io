@@ -1,0 +1,28 @@
+---
+import { localizePath, getLangFromUrl } from ''../i18n/utils'';
+interface Props { project: any; }
+const { project } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const href = localizePath(`/${lang === ''en'' ? ''projects'' : ''proyectos''}/${project.id}`, lang);
+---
+<a href={href} class="block bg-white group">
+  <div class="h-[170px] relative overflow-hidden" style="background: linear-gradient(135deg, #C4B5A0 0%, #8B5A2B 100%);">
+    {project.data.thumbnail && (
+      <img src={project.data.thumbnail} alt={project.data.title} class="w-full h-full object-cover" />
+    )}
+    <div class="absolute top-3 left-3 bg-white px-2.5 py-1 text-[10px] tracking-[1px] uppercase">
+      {project.data.areas?.join('' · '')}
+    </div>
+    <div class="absolute bottom-3 right-3 text-[11px] text-white/85">{project.data.year}</div>
+  </div>
+  <div class="p-5">
+    <h3 class="font-serif text-[17px] font-medium mb-2 leading-snug">{project.data.title}</h3>
+    <p class="text-[13px] leading-[1.55] text-[var(--color-ink-soft)] mb-3.5">{project.data.summary}</p>
+    <div class="flex gap-1.5 flex-wrap">
+      <span class="text-[11px] px-2 py-0.5 bg-[var(--color-cream)]">{project.data.client}</span>
+      {project.data.stack.slice(0, 2).map((s: string) => (
+        <span class="text-[11px] px-2 py-0.5 bg-[var(--color-cream)]">{s}</span>
+      ))}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,31 @@
+---
+import { getCollection } from ''astro:content'';
+import { getLangFromUrl, useTranslations } from ''../i18n/utils'';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const areas = (await getCollection(''areas'')).sort((a, b) => a.data.order - b.data.order);
+---
+<section id="areas" class="px-7 py-12 bg-white border-t border-[var(--color-line)]">
+  <div class="flex justify-between items-baseline mb-8">
+    <h2 class="font-serif text-[22px] font-medium">{t(''areas.title'')}</h2>
+    <span class="text-xs text-[var(--color-muted)]">01 / 04</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-line)]">
+    {areas.map((a) => {
+      const title = lang === ''en'' ? a.data.title_en : a.data.title_es;
+      const summary = lang === ''en'' ? a.data.summary_en : a.data.summary_es;
+      const hl = a.data.highlighted;
+      return (
+        <article class={`p-6 min-h-[200px] ${hl ? ''bg-[var(--color-cream)]'' : ''bg-white''}`}>
+          <div class={`w-7 h-7 flex items-center justify-center font-serif text-[13px] mb-5 border ${hl ? ''bg-[var(--color-accent)] text-[var(--color-cream)] border-[var(--color-accent)]'' : ''border-[var(--color-ink)]''}`}>
+            {a.data.number}
+          </div>
+          <h3 class={`font-serif text-base font-medium mb-2.5 ${hl ? ''text-[var(--color-accent)]'' : ''''}`}>
+            {title}
+          </h3>
+          <p class="text-[13px] leading-[1.55] text-[var(--color-ink-soft)]">{summary}</p>
+        </article>
+      );
+    })}
+  </div>
+</section>

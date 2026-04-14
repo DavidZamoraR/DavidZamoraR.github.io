@@ -1,0 +1,19 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from ''../i18n/utils'';
+import LangSwitcher from ''./LangSwitcher.astro'';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const link = (p: string) => localizePath(p, lang);
+---
+<header class="flex justify-between items-center px-7 py-5 border-b border-[var(--color-line)]">
+  <a href={link(''/'')} class="font-serif text-[15px] font-medium tracking-tight">
+    David Zamora Ramírez
+  </a>
+  <nav class="flex gap-[22px] text-[13px] text-[var(--color-ink-soft)] items-center">
+    <a href={`${link(''/'')}#areas`}>{t(''nav.areas'')}</a>
+    <a href={`${link(''/'')}#proyectos`}>{t(''nav.projects'')}</a>
+    <a href={link(lang === ''en'' ? ''/publications'' : ''/publicaciones'')}>{t(''nav.publications'')}</a>
+    <a href={`${link(''/'')}#contacto`}>{t(''nav.contact'')}</a>
+    <LangSwitcher />
+  </nav>
+</header>

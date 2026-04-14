@@ -1,0 +1,18 @@
+---
+import { getCollection } from ''astro:content'';
+import ProjectCard from ''./ProjectCard.astro'';
+import { getLangFromUrl, useTranslations } from ''../i18n/utils'';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const projects = (await getCollection(''projects'', ({ data }) => data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<section id="proyectos" class="px-7 py-14 bg-[var(--color-cream)]">
+  <div class="flex justify-between items-baseline mb-8">
+    <h2 class="font-serif text-[22px] font-medium">{t(''projects.title'')}</h2>
+    <span class="text-xs text-[var(--color-muted)]">{t(''projects.viewAll'')} →</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {projects.map((p) => <ProjectCard project={p} />)}
+  </div>
+</section>

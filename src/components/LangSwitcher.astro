@@ -1,0 +1,12 @@
+---
+import { getLangFromUrl } from ''../i18n/utils'';
+const lang = getLangFromUrl(Astro.url);
+const path = Astro.url.pathname;
+
+const esHref = lang === ''en'' ? path.replace(/^\/en/, '''') || ''/'' : path;
+const enHref = lang === ''en'' ? path : `/en${path === ''/'' ? '''' : path}`;
+---
+<span class="pl-[22px] border-l border-[var(--color-line-strong)] flex gap-3">
+  <a href={esHref} class={lang === ''es'' ? ''font-medium text-[var(--color-ink)]'' : ''text-[var(--color-muted)]''}>ES</a>
+  <a href={enHref} class={lang === ''en'' ? ''font-medium text-[var(--color-ink)]'' : ''text-[var(--color-muted)]''}>EN</a>
+</span>

@@ -1,0 +1,24 @@
+---
+import { getLangFromUrl, useTranslations } from ''../i18n/utils'';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const stacks = [
+  { key: ''languages'', items: ''Python · R · SQL · JavaScript'' },
+  { key: ''geospatial'', items: ''QGIS · ArcGIS · PostGIS · GeoPandas · Leaflet'' },
+  { key: ''visualization'', items: ''Plotly · D3 · Observable · PowerBI · Tableau'' },
+  { key: ''publishing'', items: ''Quarto · Astro · GitHub Actions'' }
+] as const;
+---
+<section class="px-7 py-14 bg-white border-t border-[var(--color-line)]">
+  <h2 class="font-serif text-[22px] font-medium mb-7">{t(''stack.title'')}</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+    {stacks.map(({ key, items }) => (
+      <div>
+        <div class="eyebrow mb-3 border-b border-[var(--color-accent)] pb-1.5">
+          {t(`stack.${key}` as any)}
+        </div>
+        <div class="text-[13px] leading-[1.9] text-[var(--color-ink-soft)]">{items}</div>
+      </div>
+    ))}
+  </div>
+</section>

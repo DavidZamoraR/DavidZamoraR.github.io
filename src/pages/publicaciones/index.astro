@@ -1,0 +1,21 @@
+---
+import Base from ''../../layouts/Base.astro'';
+import { getCollection } from ''astro:content'';
+const pubs = (await getCollection(''publications'')).sort((a, b) => b.data.year - a.data.year);
+---
+<Base title="Publicaciones — David Zamora Ramírez">
+  <section class="max-w-[760px] mx-auto px-7 py-16">
+    <h1 class="font-serif text-[40px] font-normal mb-10">Publicaciones</h1>
+    <ul class="divide-y divide-[var(--color-line)]">
+      {pubs.map((p) => (
+        <li class="py-5">
+          <div class="eyebrow mb-1.5">{p.data.kind} · {p.data.year}</div>
+          <h2 class="font-serif text-[18px] mb-1">
+            {p.data.url ? <a href={p.data.url}>{p.data.title}</a> : p.data.title}
+          </h2>
+          <div class="text-[13px] text-[var(--color-muted)]">{p.data.venue}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

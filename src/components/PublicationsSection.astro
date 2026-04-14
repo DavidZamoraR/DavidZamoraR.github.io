@@ -1,0 +1,33 @@
+---
+import { getCollection } from ''astro:content'';
+import { getLangFromUrl, useTranslations } from ''../i18n/utils'';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const pubs = (await getCollection(''publications''))
+  .sort((a, b) => b.data.year - a.data.year)
+  .slice(0, 3);
+const kindLabel = (k: string) =>
+  ({ article: lang === ''en'' ? ''Article'' : ''Artículo'',
+     report: lang === ''en'' ? ''Report'' : ''Reporte'',
+     chapter: lang === ''en'' ? ''Chapter'' : ''Capítulo'',
+     book: lang === ''en'' ? ''Book'' : ''Libro'' } as any)[k];
+---
+<section class="px-7 py-14 bg-[var(--color-ink)] text-[var(--color-cream)]">
+  <div class="flex justify-between items-baseline mb-7">
+    <h2 class="font-serif text-[22px] font-medium text-[var(--color-cream)]">{t(''publications.title'')}</h2>
+    <span class="text-xs text-[var(--color-accent-soft)]">{t(''publications.archive'')} →</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {pubs.map((p) => (
+      <article class="border-t border-white/20 pt-4">
+        <div class="text-[11px] text-[var(--color-accent-soft)] mb-2">
+          {kindLabel(p.data.kind)} · {p.data.year}
+        </div>
+        <h3 class="font-serif text-[15px] leading-snug mb-2.5">
+          {p.data.url ? <a href={p.data.url}>{p.data.title}</a> : p.data.title}
+        </h3>
+        <div class="text-xs text-[var(--color-accent-soft)]">{p.data.venue}</div>
+      </article>
+    ))}
+  </div>
+</section>
